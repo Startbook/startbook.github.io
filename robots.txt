@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://startbook.co.uk/sitemap.xml

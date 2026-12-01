@@ -11846,7 +11846,7 @@ section {
 section.cta {
   position: relative;
   padding: 15rem 0;
-  background-image: url('../assets/img/laptops.jpg');
+  background-image: url('../assets/img/laptops.webp');
   background-position: center;
   background-size: cover;
 }
