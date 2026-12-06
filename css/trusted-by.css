@@ -1,0 +1,76 @@
+/* "Trusted by" logos that flip from the organisation to its programme on Startbook.
+   Hover flips them where there is a mouse; on phones a tap flips them (js/trusted-by.js). */
+.logo-flip {
+  display: inline-block;
+  width: 10rem;
+  height: 5rem;
+  perspective: 40rem;
+  vertical-align: middle;
+}
+.logo-flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s ease;
+  transform-style: preserve-3d;
+}
+@media (hover: hover) {
+  .logo-flip:hover .logo-flip-inner {
+    transform: rotateY(180deg);
+  }
+}
+.logo-flip.is-flipped .logo-flip-inner {
+  transform: rotateY(180deg);
+}
+.logo-flip-face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.logo-flip-back {
+  transform: rotateY(180deg);
+}
+/* A programme with no logo of its own yet shows its name. */
+.logo-flip-name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.6rem;
+  line-height: 1.1;
+}
+/* Without motion: a fade instead of a turn. */
+@media (prefers-reduced-motion: reduce) {
+  .logo-flip-inner,
+  .logo-flip:hover .logo-flip-inner,
+  .logo-flip.is-flipped .logo-flip-inner {
+    transition: none;
+    transform: none;
+  }
+  .logo-flip-face {
+    transition: opacity 0.3s ease;
+  }
+  .logo-flip-back {
+    transform: none;
+    opacity: 0;
+  }
+  .logo-flip.is-flipped .logo-flip-front {
+    opacity: 0;
+  }
+  .logo-flip.is-flipped .logo-flip-back {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) and (hover: hover) {
+  .logo-flip:hover .logo-flip-front {
+    opacity: 0;
+  }
+  .logo-flip:hover .logo-flip-back {
+    opacity: 1;
+  }
+}
